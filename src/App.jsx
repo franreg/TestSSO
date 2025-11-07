@@ -156,3 +156,37 @@ function App() {
 }
 
 export default App;
+
+
+import React, { useState } from "react";
+import { Typography, Fade, Button } from "@mui/material";
+
+const TextTransitionExample = () => {
+  const [textIndex, setTextIndex] = useState(0);
+  const textArray = ["Hello, World!", "Welcome to React!", "Enjoy Animations!"];
+
+  const handleNextText = () => {
+    setTextIndex((prevIndex) => (prevIndex + 1) % textArray.length);
+  };
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <Fade in={true} timeout={500} key={textIndex}>
+        <Typography variant="h4" style={{ minHeight: "50px" }}>
+          {textArray[textIndex]}
+        </Typography>
+      </Fade>
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={handleNextText}
+        style={{ marginTop: "20px" }}
+      >
+        Next Text
+      </Button>
+    </div>
+  );
+};
+
+export default TextTransitionExample;
+
